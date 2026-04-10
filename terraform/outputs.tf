@@ -1,3 +1,7 @@
-output "nixos_ipv4_addrs" {
-  value = proxmox_virtual_environment_vm.base_nix_vm[*].ipv4_addresses[1][0]
+output "ipv4_addresses" {
+  value = module.some_vm[*]
+}
+
+output "vm_args" {
+  value = local.vm_args[*]
 }
