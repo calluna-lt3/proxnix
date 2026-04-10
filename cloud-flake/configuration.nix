@@ -1,7 +1,6 @@
-# adapted from: https://github.com/AnarchoBooleanism/nixos-cloud-init-installer
-# (i just removed the things i dont use)
+{ pkgs, lib, modulesPath, ... }:
 
-{ pkgs, lib, modulesPath, ... }: {
+{
     imports = [
         (modulesPath + "/installer/cd-dvd/installation-cd-minimal.nix")
     ];
@@ -26,6 +25,7 @@
     };
     services.qemuGuest.enable = true;
     services.spice-vdagentd.enable = true;
+    networking.useDHCP = false;
 
     security.sudo.wheelNeedsPassword = false;
     environment.systemPackages = with pkgs; [ cloud-init ];
